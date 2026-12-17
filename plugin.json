@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bugfender",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Investigate production issues and set up Bugfender SDKs with the hosted Bugfender MCP service.",
   "author": {
     "name": "Bugfender",

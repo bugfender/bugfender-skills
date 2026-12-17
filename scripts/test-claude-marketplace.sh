@@ -71,7 +71,7 @@ if "bugfender" not in item.get("mcpServers", {}):
     raise SystemExit("installed plugin did not register its MCP server")
 ' "$plugin_version"
 details="$(run_claude plugin details bugfender@bugfender-private)"
-grep -Fq 'Skills (2)  bugfender, bugfender-sdk-setup' <<<"$details"
+grep -Fq 'Skills (1)  bugfender' <<<"$details"
 grep -Fq 'MCP servers (1)  bugfender' <<<"$details"
 
 run_claude plugin update bugfender@bugfender-private --scope user --json

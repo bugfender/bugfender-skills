@@ -4,8 +4,10 @@ Bugfender plugin and companion skills for Claude, ChatGPT, Codex, and compatible
 
 ## Included Skills
 
-- `claude-directory/skills/bugfender`: investigate crashes, issues, feedback, devices, and logs through the Bugfender MCP server
-- `claude-directory/skills/bugfender-sdk-setup`: detect the target platform, fetch the canonical Bugfender SDK snippet, and adapt setup steps to a real repository
+- `skills/bugfender`: investigate crashes, issues, feedback, devices, and logs through the Bugfender MCP server
+- `skills/bugfender-sdk-setup`: detect the target platform, fetch the canonical Bugfender SDK snippet, and adapt setup steps to a real repository
+
+The Claude Directory bundle contains a separate investigation-only skill. Software installation guidance remains available in the portable Codex/OpenAI package but is excluded from the public Claude Directory submission to comply with its text policy.
 
 ## Requirements
 
@@ -35,7 +37,7 @@ Create the uploadable archive:
 ./scripts/package-plugin.sh
 ```
 
-The archive is written to `dist/bugfender-plugin-1.0.0.zip`.
+The archive is written to `dist/bugfender-plugin-1.0.1.zip`.
 
 For strict validation, evaluations, coordinated versioning, and reproducible release artifacts, see [RELEASING.md](./RELEASING.md).
 
@@ -91,7 +93,7 @@ Start a fresh ChatGPT or Codex task and run these prompts in order:
 1. `Use Bugfender to tell me who I am.`
 2. `List my Bugfender apps.`
 3. `Investigate the most important Bugfender issue from the last 24 hours without changing it.`
-4. In a disposable sample repository: `Use the Bugfender SDK setup skill to detect this project's platform and show the minimum setup plan. Do not edit files.`
+4. For the portable Codex/OpenAI package, in a disposable sample repository: `Use the Bugfender SDK setup skill to detect this project's platform and show the minimum setup plan. Do not edit files.`
 
 Confirm that OAuth linking completes, Bugfender tools are available, investigation remains read-only unless a write is explicitly requested, and the SDK setup skill detects the repository before suggesting changes.
 
@@ -109,13 +111,13 @@ Load the repository for one development session:
 claude --plugin-dir ./claude-directory
 ```
 
-Claude loads the two skills as `/bugfender:bugfender` and `/bugfender:bugfender-sdk-setup`. When a Bugfender tool is used for the first time, complete the OAuth connection in the browser. Do not paste manually provisioned tokens into Claude.
+Claude loads the directory-safe investigation skill as `/bugfender:bugfender`. When a Bugfender tool is used for the first time, complete the OAuth connection in the browser. Do not paste manually provisioned tokens into Claude.
 
 Example requests:
 
 1. `Use Bugfender to tell me who I am.`
 2. `Investigate the highest-impact crash in the last 24 hours without changing anything.`
-3. `Set up the Bugfender SDK in this repository and leave me with one verification step.`
+3. `Summarize the main Bugfender issue trends for this app during the last week.`
 
 If Claude reports that the connector is unavailable or unauthorized, open the Bugfender MCP connection, complete or repeat OAuth, and retry `who_am_i`. The plugin must not ask for API tokens or client secrets.
 
@@ -125,8 +127,8 @@ In the agent chat inside your IDE, run:
 
 ```text
 Use $skill-installer to install these skills from https://github.com/bugfender/bugfender-skills:
-- claude-directory/skills/bugfender
-- claude-directory/skills/bugfender-sdk-setup
+- skills/bugfender
+- skills/bugfender-sdk-setup
 ```
 
 After installation, restart the client and use:
@@ -138,8 +140,9 @@ Use $bugfender-sdk-setup to set up Bugfender in this app with the minimum requir
 ## Repository Layout
 
 ```text
-claude-directory/skills/bugfender/              investigation workflow
-claude-directory/skills/bugfender-sdk-setup/    SDK onboarding workflow
+skills/bugfender/                                portable investigation workflow
+skills/bugfender-sdk-setup/                      portable SDK onboarding workflow
+claude-directory/skills/bugfender/               Claude Directory investigation workflow
 claude-directory/.mcp.json                     hosted MCP configuration
 claude-directory/.claude-plugin/plugin.json    Claude plugin manifest
 assets/                        plugin icon
