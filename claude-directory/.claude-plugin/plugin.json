@@ -1,8 +1,8 @@
 {
   "name": "bugfender",
   "displayName": "Bugfender",
-  "version": "1.0.0",
-  "description": "Investigate Bugfender apps and set up Bugfender SDKs.",
+  "version": "1.0.1",
+  "description": "Investigate logs, crashes, issues, feedback, devices, and regressions in Bugfender.",
   "author": {
     "name": "Bugfender",
     "url": "https://bugfender.com/"
@@ -19,13 +19,10 @@
     "observability",
     "logs",
     "crashes",
-    "issues",
-    "sdk"
+    "issues"
   ],
-  "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
   "metadata": {
     "company": "Bugfender",
-    "longDescription": "Connects Claude to Bugfender's hosted MCP service to investigate logs, crashes, issues, feedback, devices, and regressions, and guides repository-aware Bugfender SDK setup."
+    "longDescription": "Connects Claude to Bugfender's hosted service to investigate logs, crashes, issues, feedback, devices, and regressions."
   }
 }

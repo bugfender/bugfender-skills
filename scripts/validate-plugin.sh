@@ -30,8 +30,8 @@ assert compatibility_manifest["name"] == manifest["name"]
 assert compatibility_manifest["mcpServers"] == "./.mcp.json"
 assert claude_manifest["name"] == manifest["name"]
 assert claude_manifest["displayName"] == "Bugfender"
-assert claude_manifest["mcpServers"] == "./.mcp.json"
-assert claude_manifest["skills"] == "./skills/"
+assert "mcpServers" not in claude_manifest
+assert "skills" not in claude_manifest
 assert claude_manifest["license"] == "Apache-2.0"
 assert claude_manifest["metadata"]["company"] == "Bugfender"
 assert claude_manifest["metadata"]["longDescription"]
@@ -55,7 +55,8 @@ PY
 
 for path in \
   claude-directory/skills/bugfender/SKILL.md \
-  claude-directory/skills/bugfender-sdk-setup/SKILL.md \
+  skills/bugfender/SKILL.md \
+  skills/bugfender-sdk-setup/SKILL.md \
   claude-directory/.claude-plugin/plugin.json \
   claude-directory/.claude-plugin/icon.png \
   .claude-plugin/marketplace.json \

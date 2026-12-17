@@ -1,7 +1,7 @@
 {
   "name": "bugfender-private",
   "description": "Private Bugfender plugin marketplace for development and acceptance testing.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "owner": {
     "name": "Bugfender",
     "url": "https://bugfender.com/"
@@ -10,15 +10,14 @@
     {
       "name": "bugfender",
       "source": "./claude-directory",
-      "description": "Investigate Bugfender apps and set up Bugfender SDKs.",
+      "description": "Investigate logs, crashes, issues, feedback, devices, and regressions in Bugfender.",
       "category": "Developer Tools",
       "tags": [
         "bugfender",
         "observability",
         "logs",
         "crashes",
-        "issues",
-        "sdk"
+        "issues"
       ]
     }
   ]

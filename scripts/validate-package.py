@@ -10,6 +10,7 @@ PACKAGE_FILES = [
     ROOT / ".codex-plugin/plugin.json", ROOT / "claude-directory/.claude-plugin/plugin.json",
     ROOT / ".claude-plugin/marketplace.json",
     *sorted((ROOT / "claude-directory/skills").rglob("*")),
+    *sorted((ROOT / "skills").rglob("*")),
     *sorted((ROOT / "assets").glob("*")),
     *sorted((ROOT / "openai-agents").rglob("*")),
 ]
@@ -58,7 +59,17 @@ for name in ["claude-directory/.mcp.json", "mcp.json"]:
     if name == "claude-directory/.mcp.json" and server.get("type") != "http":
         fail(".mcp.json must declare the remote server type as http")
 
-for skill_file in sorted((ROOT / "claude-directory/skills").glob("*/SKILL.md")):
+claude_skill_names = {
+    path.parent.name for path in (ROOT / "claude-directory/skills").glob("*/SKILL.md")
+}
+if claude_skill_names != {"bugfender"}:
+    fail(f"Claude Directory bundle must contain only the investigation skill: {claude_skill_names}")
+
+skill_files = [
+    *sorted((ROOT / "claude-directory/skills").glob("*/SKILL.md")),
+    *sorted((ROOT / "skills").glob("*/SKILL.md")),
+]
+for skill_file in skill_files:
     text = skill_file.read_text(encoding="utf-8")
     match = re.match(r"^---\n(.*?)\n---\n", text, re.DOTALL)
     if not match:
@@ -81,7 +92,12 @@ for case in sorted(required_cases):
         fail(f"eval case {case} needs prompt frontmatter and at least one grader")
 
 local_link = re.compile(r"\[[^]]*]\((?!https?://|mailto:|#)([^)]+)\)")
-for markdown in sorted([ROOT / "README.md", *(ROOT / "claude-directory/skills").rglob("*.md")]):
+markdown_files = [
+    ROOT / "README.md",
+    *sorted((ROOT / "claude-directory/skills").rglob("*.md")),
+    *sorted((ROOT / "skills").rglob("*.md")),
+]
+for markdown in markdown_files:
     for target in local_link.findall(markdown.read_text(encoding="utf-8")):
         clean = target.split("#", 1)[0]
         if clean and not (markdown.parent / clean).resolve().is_file():
@@ -89,6 +105,18 @@ for markdown in sorted([ROOT / "README.md", *(ROOT / "claude-directory/skills").
 
 forbidden_url = re.compile(r"https?://(?:localhost|127\.0\.0\.1|[^/]*(?:staging|trycloudflare|ngrok)[^/]*)", re.I)
 secret = re.compile(r"(?i)(?:api[_-]?key|access[_-]?token|refresh[_-]?token|client[_-]?secret|authorization)\s*[=:]\s*['\"]?[A-Za-z0-9._-]{12,}")
+directory_prohibited_text = re.compile(
+    r"(?i)(?:\b(?:install|download|shell|npm|pnpm|yarn|pip|brew|curl|wget|allowedTools|SessionStart)\b"
+    r"|\$[A-Za-z_][A-Za-z0-9_]*|(?:\.mcp|settings)\.json|CLAUDE\.md)"
+)
+for path in sorted((ROOT / "claude-directory").rglob("*")):
+    if path.is_file() and path.suffix.lower() not in {".png", ".zip"}:
+        match = directory_prohibited_text.search(path.read_text(encoding="utf-8"))
+        if match:
+            fail(
+                f"Claude Directory policy-sensitive text {match.group(0)!r} found in "
+                f"{path.relative_to(ROOT)}"
+            )
 for path in PACKAGE_FILES:
     if not path.is_file() or path.suffix.lower() in {".png", ".zip"}:
         continue

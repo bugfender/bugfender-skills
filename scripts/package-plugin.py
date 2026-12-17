@@ -31,7 +31,7 @@ add_file(
     ".claude-plugin/plugin.json",
 )
 add_tree(ROOT / ".codex-plugin", ".codex-plugin")
-add_tree(ROOT / "claude-directory" / "skills", "skills")
+add_tree(ROOT / "skills", "skills")
 add_tree(ROOT / "assets", "assets")
 for skill in ("bugfender", "bugfender-sdk-setup"):
     add_file(
