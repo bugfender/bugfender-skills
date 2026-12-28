@@ -26,10 +26,8 @@ def add_tree(source: Path, destination: str) -> None:
 add_file(ROOT / "plugin.json", "plugin.json")
 add_file(ROOT / "mcp.json", "mcp.json")
 add_file(ROOT / "claude-directory" / ".mcp.json", ".mcp.json")
-add_file(
-    ROOT / "claude-directory" / ".claude-plugin" / "plugin.json",
-    ".claude-plugin/plugin.json",
-)
+for name in ("plugin.json", "icon.png"):
+    add_file(ROOT / "claude-directory" / ".claude-plugin" / name, f".claude-plugin/{name}")
 add_tree(ROOT / ".codex-plugin", ".codex-plugin")
 add_tree(ROOT / "skills", "skills")
 add_tree(ROOT / "assets", "assets")

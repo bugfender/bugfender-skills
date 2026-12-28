@@ -1,7 +1,8 @@
 {
   "name": "bugfender",
   "displayName": "Bugfender",
-  "version": "1.0.1",
+  "icon": "./.claude-plugin/icon.png",
+  "version": "1.0.2",
   "description": "Investigate logs, crashes, issues, feedback, devices, and regressions in Bugfender.",
   "author": {
     "name": "Bugfender",

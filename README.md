@@ -37,7 +37,7 @@ Create the uploadable archive:
 ./scripts/package-plugin.sh
 ```
 
-The archive is written to `dist/bugfender-plugin-1.0.1.zip`.
+The archive is written to `dist/bugfender-plugin-1.0.2.zip`.
 
 For strict validation, evaluations, coordinated versioning, and reproducible release artifacts, see [RELEASING.md](./RELEASING.md).
 
