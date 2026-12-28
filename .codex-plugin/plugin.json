@@ -1,6 +1,6 @@
 {
   "name": "bugfender",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Investigate production issues and set up Bugfender SDKs with the hosted Bugfender MCP service.",
   "author": {
     "name": "Bugfender",

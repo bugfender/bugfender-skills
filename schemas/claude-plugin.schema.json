@@ -3,10 +3,11 @@
   "$id": "https://github.com/bugfender/bugfender-skills/schemas/claude-plugin.schema.json",
   "type": "object",
   "additionalProperties": false,
-  "required": ["name", "displayName", "version", "description", "author", "homepage", "repository", "license", "keywords"],
+  "required": ["name", "displayName", "icon", "version", "description", "author", "homepage", "repository", "license", "keywords"],
   "properties": {
     "name": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
     "displayName": { "type": "string", "minLength": 1 },
+    "icon": { "const": "./.claude-plugin/icon.png" },
     "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$" },
     "description": { "type": "string", "minLength": 1 },
     "author": {
